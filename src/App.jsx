@@ -59,11 +59,9 @@ export default function App() {
         >
           <Camera className="text-cyan-400 w-20 h-20 mb-6 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]" />
           {/* Drop shadow ko text se hata kar alag div me daal diya */}
-<div className="drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">
-  <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent pb-2">
-    Visionary AI
-  </h1>
-</div>
+<h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 p-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+  Visionary AI
+</h1>
           <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10">
             Elevate your photography with instant AI technical analysis, color grading feedback, and automated enhancements.
           </p>
@@ -115,9 +113,9 @@ export default function App() {
         className="text-center mb-10 mt-10 md:mt-6"
       >
         {/* Drop shadow ko h1 me daal diya, aur span se hata diya */}
-<h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex flex-col md:flex-row items-center justify-center gap-3 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">
-  <Camera className="text-cyan-400 w-12 h-12 md:w-14 md:h-14" />
-  <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-1 pr-1">
+<h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex flex-col md:flex-row items-center justify-center gap-3">
+  <Camera className="text-cyan-400 w-12 h-12 md:w-14 md:h-14 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]" />
+  <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent p-4 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">
     Visionary AI
   </span>
 </h1>
