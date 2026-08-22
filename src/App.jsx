@@ -51,27 +51,30 @@ export default function App() {
     return (
       <div style={{ backgroundColor: '#020617', minHeight: '100vh', color: '#f8fafc' }} className="font-sans p-4 flex flex-col items-center justify-center selection:bg-cyan-500/30 overflow-hidden relative">
         {/* Background Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
         
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}
           className="text-center z-10 flex flex-col items-center"
         >
-          <Camera className="text-cyan-400 w-20 h-20 mb-6 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]" />
-          {/* Drop shadow ko text se hata kar alag div me daal diya */}
-<h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex flex-col md:flex-row items-center justify-center gap-3">
-  <Camera 
-    className="text-cyan-400 w-12 h-12 md:w-14 md:h-14" 
-    style={{ filter: "drop-shadow(0px 0px 15px rgba(34,211,238,0.6))" }} 
-  />
-  <span 
-    className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-2 pr-1"
-    style={{ filter: "drop-shadow(0px 0px 15px rgba(34,211,238,0.6))" }}
-  >
-    Visionary AI
-  </span>
-</h1>
-          <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10">
+          
+          {/* 🌟 NEW GLOWING HEADER FOR LANDING PAGE 🌟 */}
+          <div className="relative mb-6 flex flex-col items-center">
+            {/* Ambient Backlight (Makes text pop out of darkness) */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] h-[140%] bg-cyan-400/20 blur-[50px] rounded-full pointer-events-none"></div>
+            
+            <Camera 
+              className="relative text-cyan-400 w-20 h-20 mb-4" 
+              style={{ filter: 'drop-shadow(0px 0px 20px rgba(34,211,238,0.9))' }} 
+            />
+            <h1 className="relative text-5xl md:text-7xl font-black tracking-tighter">
+              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Visionary AI
+              </span>
+            </h1>
+          </div>
+
+          <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10 mt-4 relative z-10">
             Elevate your photography with instant AI technical analysis, color grading feedback, and automated enhancements.
           </p>
 
@@ -121,20 +124,23 @@ export default function App() {
         initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
         className="text-center mb-10 mt-10 md:mt-6"
       >
-        {/* Drop shadow ko h1 me daal diya, aur span se hata diya */}
-<h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex flex-col md:flex-row items-center justify-center gap-3">
-  <Camera 
-    className="text-cyan-400 w-12 h-12 md:w-14 md:h-14" 
-    style={{ filter: "drop-shadow(0px 0px 15px rgba(34,211,238,0.6))" }} 
-  />
-  <span 
-    className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-2 pr-1"
-    style={{ filter: "drop-shadow(0px 0px 15px rgba(34,211,238,0.6))" }}
-  >
-    Visionary AI
-  </span>
-</h1>
-        <p className="text-slate-400 text-base md:text-xl max-w-2xl text-center mx-auto">
+        {/* 🌟 NEW GLOWING HEADER FOR WORKSPACE 🌟 */}
+        <div className="relative flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4 inline-flex">
+          {/* Ambient Backlight */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[150%] bg-cyan-400/15 blur-[40px] rounded-full pointer-events-none"></div>
+          
+          <Camera 
+            className="relative text-cyan-400 w-12 h-12 md:w-14 md:h-14" 
+            style={{ filter: 'drop-shadow(0px 0px 15px rgba(34,211,238,0.8))' }} 
+          />
+          <h1 className="relative text-4xl md:text-6xl font-extrabold tracking-tight">
+            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+              Visionary AI
+            </span>
+          </h1>
+        </div>
+
+        <p className="text-slate-400 text-base md:text-xl max-w-2xl text-center mx-auto relative z-10">
           Upload any photo (Portraits, Landscapes, etc.). Get instant technical feedback and professional improvement tips.
         </p>
       </motion.div>
