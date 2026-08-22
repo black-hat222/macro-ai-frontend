@@ -51,27 +51,23 @@ export default function App() {
     return (
       <div style={{ backgroundColor: '#020617', minHeight: '100vh', color: '#f8fafc' }} className="font-sans p-4 flex flex-col items-center justify-center selection:bg-cyan-500/30 overflow-hidden relative">
         {/* Background Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] pointer-events-none"></div>
         
         <motion.div 
           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}
           className="text-center z-10 flex flex-col items-center"
         >
-          
-          {/* FIXED HEADING: No Vignette, Soft Background Glow */}
-          <div className="relative mb-6 flex flex-col items-center">
-            {/* Gentle bright aura behind the text */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-cyan-400/10 blur-[40px] rounded-full pointer-events-none"></div>
-            
-            <Camera className="relative z-10 text-cyan-400 w-20 h-20 mb-6" />
-            <h1 className="relative z-10 text-5xl md:text-7xl font-extrabold tracking-tight mb-4">
-              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-2 pr-2">
+          {/* CLEAN HEADING: No shadows, no vignette, fixed clipping */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">
+            <Camera className="text-cyan-400 w-12 h-12 md:w-16 md:h-16" />
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight overflow-visible p-2">
+              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-normal overflow-visible px-2">
                 Visionary AI
               </span>
             </h1>
           </div>
 
-          <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10 relative z-10">
+          <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10 mt-2">
             Elevate your photography with instant AI technical analysis, color grading feedback, and automated enhancements.
           </p>
 
@@ -119,21 +115,18 @@ export default function App() {
       {/* HEADER */}
       <motion.div 
         initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-10 mt-10 md:mt-6 relative z-10"
+        className="text-center mb-10 mt-10 md:mt-6 z-10"
       >
-        {/* FIXED HEADING for Workspace */}
-        <div className="relative inline-flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">
-          {/* Gentle background aura */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[150%] bg-cyan-400/10 blur-[40px] rounded-full pointer-events-none"></div>
-          
-          <Camera className="relative z-10 text-cyan-400 w-12 h-12 md:w-14 md:h-14" />
-          <h1 className="relative z-10 text-4xl md:text-6xl font-extrabold tracking-tight">
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-2 pr-2">
+        {/* CLEAN HEADING for Workspace: No shadows, no vignette, fixed clipping */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">
+          <Camera className="text-cyan-400 w-10 h-10 md:w-14 md:h-14" />
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight overflow-visible p-2">
+            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-normal overflow-visible px-2">
               Visionary AI
             </span>
           </h1>
         </div>
-
+        
         <p className="text-slate-400 text-base md:text-xl max-w-2xl text-center mx-auto">
           Upload any photo (Portraits, Landscapes, etc.). Get instant technical feedback and professional improvement tips.
         </p>
