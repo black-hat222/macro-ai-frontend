@@ -58,9 +58,12 @@ export default function App() {
           className="text-center z-10 flex flex-col items-center"
         >
           <Camera className="text-cyan-400 w-20 h-20 mb-6 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]" />
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 px-2 py-1 bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(34,211,238,0.5)]">
-            Visionary AI
-          </h1>
+          {/* Drop shadow ko text se hata kar alag div me daal diya */}
+<div className="drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+  <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent pb-2">
+    Visionary AI
+  </h1>
+</div>
           <p className="text-slate-400 text-lg md:text-xl max-w-xl text-center mb-10">
             Elevate your photography with instant AI technical analysis, color grading feedback, and automated enhancements.
           </p>
@@ -111,12 +114,13 @@ export default function App() {
         initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
         className="text-center mb-10 mt-10 md:mt-6"
       >
-        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex items-center justify-center gap-3">
-          <Camera className="text-cyan-400 w-10 h-10 md:w-14 md:h-14" />
-          <span className="px-2 py-1 bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent drop-shadow-[0_0_20px_rgba(34,211,238,0.5)]">
-            Visionary AI
-          </span>
-        </h1>
+        {/* Drop shadow ko h1 me daal diya, aur span se hata diya */}
+<h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 flex items-center justify-center gap-3 drop-shadow-[0_0_15px_rgba(34,211,238,0.4)]">
+  <Camera className="text-cyan-400 w-10 h-10 md:w-14 md:h-14" />
+  <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent pb-2 pr-1">
+    Visionary AI
+  </span>
+</h1>
         <p className="text-slate-400 text-base md:text-xl max-w-2xl text-center mx-auto">
           Upload any photo (Portraits, Landscapes, etc.). Get instant technical feedback and professional improvement tips.
         </p>
