@@ -57,11 +57,13 @@ export default function App() {
           initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }}
           className="text-center z-10 flex flex-col items-center"
         >
-          {/* CLEAN HEADING: No shadows, no vignette, fixed clipping */}
+         
+          {/* CLEAN HEADING: Explicitly fixing the clip bug for Safari/Chrome */}
           <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">
             <Camera className="text-cyan-400 w-12 h-12 md:w-16 md:h-16" />
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight overflow-visible p-2">
-              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-normal overflow-visible px-2">
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
+              {/* Added pb-1 and pl-1/pr-1 specifically to prevent edge clipping */}
+              <span className="inline-block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-1 px-1">
                 Visionary AI
               </span>
             </h1>
@@ -117,11 +119,12 @@ export default function App() {
         initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}
         className="text-center mb-10 mt-10 md:mt-6 z-10"
       >
-        {/* CLEAN HEADING for Workspace: No shadows, no vignette, fixed clipping */}
+        {/* CLEAN HEADING for Workspace */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 mb-4">
           <Camera className="text-cyan-400 w-10 h-10 md:w-14 md:h-14" />
-          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight overflow-visible p-2">
-            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent leading-normal overflow-visible px-2">
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
+             {/* Same fix here */}
+            <span className="inline-block bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400 bg-clip-text text-transparent pb-1 px-1">
               Visionary AI
             </span>
           </h1>
