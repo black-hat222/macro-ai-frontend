@@ -19,6 +19,8 @@ import {
   ShieldCheck,
   Stars,
   X,
+  History,
+  Clock,
 } from 'lucide-react';
 
 import axios from 'axios';
@@ -27,6 +29,8 @@ import {
   UserButton,
   useUser,
 } from '@clerk/clerk-react';
+
+const BACKEND_URL = 'https://macro-ai-backend-45rd.onrender.com';
 
 // ==========================================
 // ANIMATION SETTINGS
@@ -66,7 +70,6 @@ function AmbientBackground() {
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 bg-[#050611]">
-
       {/* Main gradient background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(109,40,217,0.24),transparent_45%),radial-gradient(ellipse_at_bottom_right,rgba(8,145,255,0.20),transparent_45%)]" />
 
@@ -155,7 +158,6 @@ function BrandHeading({ size = 'large' }) {
       className="relative inline-flex flex-col items-center"
     >
       <div className="flex items-center gap-3 md:gap-4">
-
         <motion.div
           animate={{ rotate: 360 }}
           transition={{
@@ -265,9 +267,7 @@ function FloatingGallery() {
 function LandingPage({ onGuest }) {
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4 overflow-hidden text-white">
-
       <AmbientBackground />
-
       <FloatingGallery />
 
       <motion.div
@@ -277,7 +277,6 @@ function LandingPage({ onGuest }) {
         className="relative z-10 w-full max-w-3xl"
       >
         <div className="relative overflow-hidden rounded-[32px] border border-white/15 bg-[#101127]/75 backdrop-blur-2xl p-7 sm:p-10 md:p-14 text-center shadow-[0_25px_100px_rgba(0,0,0,0.5)]">
-
           {/* Card glow */}
           <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 bg-purple-600/20 blur-[100px] pointer-events-none" />
 
@@ -378,24 +377,14 @@ function LandingPage({ onGuest }) {
 // UPLOAD PANEL
 // ==========================================
 
-function UploadPanel({
-  image,
-  isScanning,
-  onUpload,
-  onReset,
-}) {
+function UploadPanel({ image, isScanning, onUpload, onReset }) {
   return (
-    <motion.div
-      variants={fadeUp}
-      className="relative group"
-    >
+    <motion.div variants={fadeUp} className="relative group">
       <div className="absolute -inset-[1px] rounded-[28px] bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-400 opacity-50 blur-[2px] group-hover:opacity-100 transition-opacity duration-500" />
 
       <div className="relative h-[400px] md:h-[520px] rounded-[27px] overflow-hidden bg-[#0D1025] border border-white/10">
-
         {!image ? (
           <label className="relative cursor-pointer flex flex-col items-center justify-center w-full h-full p-8 group/upload">
-
             <motion.div
               whileHover={{ scale: 1.1, rotate: 5 }}
               animate={{ y: [0, -7, 0] }}
@@ -441,7 +430,6 @@ function UploadPanel({
           </label>
         ) : (
           <div className="relative w-full h-full bg-black flex items-center justify-center">
-
             <img
               src={image}
               alt="Uploaded preview"
@@ -500,7 +488,7 @@ function UploadPanel({
             {!isScanning && (
               <button
                 onClick={onReset}
-                className="absolute top-4 right-4 p-3 rounded-full bg-black/70 text-white hover:bg-red-500 transition-colors z-30"
+                className="absolute top-4 right-4 p-3 rounded-full bg-black/70 text-white hover:bg-red-500 transition-colors z-30 cursor-pointer"
                 title="Remove image"
               >
                 <X className="w-5 h-5" />
@@ -610,4 +598,517 @@ function AnalysisResults({ results, onReset }) {
               key={i}
               variants={fadeUp}
               whileHover={{ y: -6, scale: 1.03 }}
-              className={`relative overflow-hidden bg-gradient-to-br ${stat.glow} to-[#101127] border border-white/10 rounded-2xl p-3
+              className={`relative overflow-hidden bg-gradient-to-br ${stat.glow} to-[#101127] border border-white/10 rounded-2xl p-3 shadow-[0_8px_30px_rgba(0,0,0,0.2)]`}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.06] to-transparent pointer-events-none" />
+
+              <div className="relative flex flex-col items-center text-center">
+                <div className="p-2 rounded-xl bg-white/[0.07] border border-white/10 mb-3">
+                  <Icon className={`w-5 h-5 ${stat.color}`} />
+                </div>
+
+                <p className="text-gray-400 text-[10px] md:text-xs uppercase font-bold tracking-wider mb-2">
+                  {stat.label}
+                </p>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: i * 0.15 + 0.3 }}
+                  className={`text-2xl md:text-4xl font-black ${stat.color}`}
+                >
+                  {stat.score}
+                </motion.div>
+              </div>
+
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{
+                  width:
+                    typeof stat.score === 'number'
+                      ? `${Math.min(Math.max(stat.score, 0), 100)}%`
+                      : '0%',
+                }}
+                transition={{ duration: 1, delay: i * 0.15 + 0.4 }}
+                className="absolute bottom-0 left-0 h-[3px] bg-gradient-to-r from-purple-500 to-cyan-400"
+              />
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* AI VERDICT */}
+      <motion.div
+        variants={fadeUp}
+        className="relative overflow-hidden rounded-2xl border border-purple-400/20 bg-gradient-to-br from-[#17152f] to-[#0D1025] p-6 shadow-lg"
+      >
+        <div className="absolute -top-16 -right-16 w-40 h-40 bg-purple-500/10 blur-[70px]" />
+
+        <div className="relative flex items-center gap-3 mb-4">
+          <div className="p-2 rounded-xl bg-purple-500/15 border border-purple-400/20">
+            <Sparkles className="w-5 h-5 text-purple-300" />
+          </div>
+
+          <h3 className="text-lg font-extrabold text-white">
+            AI Photography Verdict
+          </h3>
+        </div>
+
+        <p className="relative text-gray-300 text-sm md:text-base leading-relaxed border-l-2 border-cyan-400 pl-4">
+          {results.analysis || 'No analysis available.'}
+        </p>
+      </motion.div>
+
+      {/* IMPROVEMENT SUGGESTIONS */}
+      {results.improvements && results.improvements.length > 0 && (
+        <motion.div
+          variants={fadeUp}
+          className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101127]/90 backdrop-blur-xl p-6 md:p-8"
+        >
+          <div className="absolute -top-20 right-0 w-48 h-48 bg-cyan-500/10 blur-[80px]" />
+
+          <div className="relative flex items-center gap-3 mb-7">
+            <div className="p-2 rounded-xl bg-cyan-400/10 border border-cyan-400/20">
+              <CheckCircle2 className="w-6 h-6 text-cyan-400" />
+            </div>
+
+            <div>
+              <h3 className="text-xl font-extrabold text-white">
+                How To Improve This Shot
+              </h3>
+              <p className="text-gray-500 text-xs mt-1">
+                AI-powered professional recommendations
+              </p>
+            </div>
+          </div>
+
+          <div className="relative space-y-4">
+            {results.improvements.map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.12 }}
+                whileHover={{ x: 5 }}
+                className="flex gap-4 items-start rounded-xl border border-white/10 bg-white/[0.035] hover:bg-white/[0.07] p-4 transition-colors"
+              >
+                <div className="shrink-0 p-2 rounded-lg bg-gradient-to-br from-purple-500/20 to-cyan-500/20 border border-white/10">
+                  <AlertCircle className="w-5 h-5 text-cyan-300" />
+                </div>
+
+                <div>
+                  <h4 className="text-white font-bold text-sm md:text-base mb-1">
+                    {item.title}
+                  </h4>
+
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {item.tip}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      )}
+
+      {/* ANALYZE ANOTHER IMAGE */}
+      <motion.button
+        variants={fadeUp}
+        whileHover={{
+          scale: 1.02,
+          boxShadow: '0 0 35px rgba(139,92,246,0.3)',
+        }}
+        whileTap={{ scale: 0.97 }}
+        onClick={onReset}
+        className="w-full mt-3 flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-blue-500 text-white py-4 rounded-2xl font-bold shadow-lg border border-white/15 transition-all cursor-pointer"
+      >
+        <RefreshCw className="w-5 h-5" />
+        Analyze Another Image
+        <ArrowUpRight className="w-5 h-5" />
+      </motion.button>
+    </motion.div>
+  );
+}
+
+// ==========================================
+// MAIN APPLICATION
+// ==========================================
+
+export default function App() {
+  const { isSignedIn, user } = useUser();
+
+  const [isGuest, setIsGuest] = useState(false);
+  const [image, setImage] = useState(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const [results, setResults] = useState(null);
+
+  // History states
+  const [history, setHistory] = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const [loadingHistory, setLoadingHistory] = useState(false);
+
+  // ==========================================
+  // FETCH USER HISTORY
+  // ==========================================
+
+  const fetchHistory = async () => {
+    if (!user?.id) return;
+    setLoadingHistory(true);
+    try {
+      const res = await axios.get(`${BACKEND_URL}/history/${user.id}`);
+      setHistory(res.data || []);
+    } catch (err) {
+      console.error('Error fetching history:', err);
+    } finally {
+      setLoadingHistory(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isSignedIn && user?.id) {
+      fetchHistory();
+    }
+  }, [isSignedIn, user?.id]);
+
+  // ==========================================
+  // IMAGE UPLOAD AND AI ANALYSIS
+  // ==========================================
+
+  const handleImageUpload = async (file) => {
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image file.');
+      return;
+    }
+
+    if (image && image.startsWith('blob:')) {
+      URL.revokeObjectURL(image);
+    }
+
+    const previewUrl = URL.createObjectURL(file);
+
+    setImage(previewUrl);
+    setIsScanning(true);
+    setResults(null);
+
+    try {
+      const formData = new FormData();
+      formData.append('image', file);
+      if (user?.id) {
+        formData.append('userId', user.id);
+      }
+
+      const response = await axios.post(`${BACKEND_URL}/upload`, formData);
+
+      setResults(response.data);
+
+      // Refresh history after saving new analysis
+      if (user?.id) {
+        fetchHistory();
+      }
+    } catch (error) {
+      console.error('Error analyzing image:', error);
+      alert('Server is waking up or too busy. Please try again in a few seconds!');
+    } finally {
+      setIsScanning(false);
+    }
+  };
+
+  // ==========================================
+  // SELECT PAST ANALYSIS FROM HISTORY
+  // ==========================================
+
+  const handleSelectHistoryItem = (item) => {
+    if (image && image.startsWith('blob:')) {
+      URL.revokeObjectURL(image);
+    }
+    setImage(item.originalImage);
+    setResults({
+      scores: item.scores,
+      analysis: item.analysis,
+      improvements: item.improvements,
+      originalImage: item.originalImage,
+      editedImage: item.editedImage,
+    });
+    setIsScanning(false);
+    setShowHistory(false);
+  };
+
+  // ==========================================
+  // RESET APPLICATION
+  // ==========================================
+
+  const handleReset = () => {
+    if (image && image.startsWith('blob:')) {
+      URL.revokeObjectURL(image);
+    }
+
+    setImage(null);
+    setResults(null);
+    setIsScanning(false);
+  };
+
+  // ==========================================
+  // LANDING SCREEN
+  // ==========================================
+
+  if (!isSignedIn && !isGuest) {
+    return <LandingPage onGuest={() => setIsGuest(true)} />;
+  }
+
+  // ==========================================
+  // MAIN WORKSPACE
+  // ==========================================
+
+  return (
+    <div className="min-h-screen relative overflow-x-hidden bg-[#050611] text-white font-sans selection:bg-purple-500/30">
+      <AmbientBackground />
+
+      {/* TOP NAVIGATION */}
+      <nav className="relative z-30 w-full px-5 md:px-10 py-5 flex items-center justify-between border-b border-white/[0.07] bg-[#08091c]/50 backdrop-blur-xl">
+        <div className="flex items-center gap-3">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{
+              duration: 25,
+              repeat: Infinity,
+              ease: 'linear',
+            }}
+          >
+            <Aperture className="w-8 h-8 text-cyan-400" />
+          </motion.div>
+
+          <span className="text-lg md:text-xl font-black tracking-tight">
+            Visionary{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+              AI
+            </span>
+          </span>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {isSignedIn ? (
+            <>
+              <button
+                onClick={() => {
+                  setShowHistory(true);
+                  fetchHistory();
+                }}
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-xs md:text-sm font-bold transition-all cursor-pointer"
+              >
+                <History className="w-4 h-4" />
+                <span className="hidden sm:inline">My History</span>
+                {history.length > 0 && (
+                  <span className="bg-cyan-400/20 text-cyan-200 text-xs px-2 py-0.5 rounded-full font-extrabold">
+                    {history.length}
+                  </span>
+                )}
+              </button>
+
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox:
+                      'w-10 h-10 border-2 border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.3)]',
+                  },
+                }}
+              />
+            </>
+          ) : (
+            <SignInButton mode="modal">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full border border-purple-400/30 bg-purple-500/10 text-purple-300 hover:bg-purple-500/20 text-xs md:text-sm font-bold transition-all cursor-pointer">
+                <LogIn className="w-4 h-4" />
+                Sign in to Save
+              </button>
+            </SignInButton>
+          )}
+        </div>
+      </nav>
+
+      {/* HISTORY SLIDE-OVER DRAWER */}
+      <AnimatePresence>
+        {showHistory && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setShowHistory(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40"
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 250 }}
+              className="fixed top-0 right-0 h-full w-full max-w-md bg-[#0D1025]/95 backdrop-blur-2xl border-l border-white/15 shadow-2xl z-50 flex flex-col"
+            >
+              <div className="p-5 border-b border-white/10 flex items-center justify-between bg-white/[0.03]">
+                <div className="flex items-center gap-2.5">
+                  <History className="w-5 h-5 text-cyan-400" />
+                  <h2 className="text-lg font-extrabold text-white">Your Past Analyses</h2>
+                </div>
+                <button
+                  onClick={() => setShowHistory(false)}
+                  className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="flex-1 overflow-y-auto p-4 space-y-3">
+                {loadingHistory ? (
+                  <div className="flex flex-col items-center justify-center h-40 text-gray-400 gap-2">
+                    <Aperture className="w-7 h-7 text-cyan-400 animate-spin" />
+                    <p className="text-sm font-semibold">Loading your history...</p>
+                  </div>
+                ) : history.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center h-52 text-center text-gray-400 px-6">
+                    <Clock className="w-10 h-10 text-purple-400/50 mb-3" />
+                    <p className="font-bold text-white">No history yet</p>
+                    <p className="text-sm mt-1">
+                      Upload and analyze a photo while signed in—it will appear here automatically.
+                    </p>
+                  </div>
+                ) : (
+                  history.map((item) => (
+                    <div
+                      key={item._id}
+                      onClick={() => handleSelectHistoryItem(item)}
+                      className="flex gap-3.5 p-3 rounded-2xl border border-white/10 hover:border-cyan-400/50 bg-white/[0.04] hover:bg-white/[0.08] transition-all cursor-pointer"
+                    >
+                      <img
+                        src={item.originalImage}
+                        alt="Past upload"
+                        className="w-20 h-20 object-cover rounded-xl bg-black shrink-0 border border-white/10"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center gap-1.5 text-xs text-gray-400 mb-1">
+                            <Clock className="w-3 h-3 text-cyan-400" />
+                            {new Date(item.createdAt).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'short',
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
+                          </div>
+                          <p className="text-xs text-gray-300 line-clamp-2 font-medium">
+                            {item.analysis}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2 mt-2 text-[11px] font-bold">
+                          <span className="bg-purple-500/15 text-purple-300 px-2 py-0.5 rounded-md border border-purple-400/20">
+                            Iso: {item.scores?.isolation || '-'}
+                          </span>
+                          <span className="bg-cyan-500/15 text-cyan-300 px-2 py-0.5 rounded-md border border-cyan-400/20">
+                            Col: {item.scores?.color || '-'}
+                          </span>
+                          <span className="bg-blue-500/15 text-blue-300 px-2 py-0.5 rounded-md border border-blue-400/20">
+                            Shp: {item.scores?.sharpness || '-'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* HEADER */}
+      <motion.header
+        variants={fadeUp}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 text-center px-4 pt-12 pb-10 md:pt-16"
+      >
+        <BrandHeading size="large" />
+
+        <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto mt-6 leading-relaxed">
+          Upload any photograph and unlock intelligent AI technical analysis,
+          professional color grading feedback, and personalized improvement tips.
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-3 mt-6">
+          {[
+            { icon: Zap, text: 'Instant Analysis' },
+            { icon: Palette, text: 'Color Intelligence' },
+            { icon: Focus, text: 'Smart Feedback' },
+          ].map((item, i) => {
+            const Icon = item.icon;
+
+            return (
+              <motion.div
+                key={i}
+                whileHover={{ y: -3 }}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-gray-300 text-xs md:text-sm"
+              >
+                <Icon className="w-4 h-4 text-cyan-400" />
+                {item.text}
+              </motion.div>
+            );
+          })}
+        </div>
+      </motion.header>
+
+      {/* MAIN WORKSPACE */}
+      <main className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 pb-16">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-7"
+        >
+          {/* LEFT: UPLOAD PANEL */}
+          <div className="lg:col-span-5">
+            <UploadPanel
+              image={image}
+              isScanning={isScanning}
+              onUpload={handleImageUpload}
+              onReset={handleReset}
+            />
+          </div>
+
+          {/* RIGHT: ANALYSIS PANEL */}
+          <div className="lg:col-span-7 min-w-0">
+            <AnimatePresence mode="wait">
+              {results ? (
+                <AnalysisResults
+                  key="results"
+                  results={results}
+                  onReset={handleReset}
+                />
+              ) : (
+                <EmptyAnalysis key="empty" />
+              )}
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* FOOTER */}
+        <motion.footer
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="mt-16 pt-7 border-t border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-4 text-gray-500 text-xs"
+        >
+          <div className="flex items-center gap-2">
+            <Aperture className="w-4 h-4 text-cyan-400" />
+            <span className="font-bold tracking-wider">VISIONARY AI</span>
+          </div>
+
+          <p>Intelligent Photography Experience</p>
+
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-cyan-500" />
+            AI-Powered Image Analysis
+          </div>
+        </motion.footer>
+      </main>
+    </div>
+  );
+}
